@@ -1,3 +1,6 @@
+Comparative and Quantitative Analysis of Deformation Styles: Japan Trench vs Izu-Bonin Trench
+Supplementary Materials
+
 The electronic supplementary materials contain files and data that are used to produce graphs and maps as shown in this dissertation. The description of these files is as follows.
 
 1. Alvin_Chung_Supplementary_Code contains all Python codes used for filtering data, calculating summed moment tensors, strain rates, relative plate velocities, and reproducing model results.
