@@ -1,0 +1,174 @@
+# This script plots the summed focal mechanisms in the regions.
+gmt begin Summed_FM_Geographic png
+gmt basemap -Bf1a2 -JM4i -R136/149/24/42.5 -X2
+
+# Overlay with the topography in the region.
+gmt grdimage /usr/local/ibastow/gmt_grd/earth_relief_15s.grd -I -Csealand.cpt
+gmt coast -Df -A1 -N1 -W0.5
+
+# Plot plate boundaries.
+gmt plot Japan_Trench.txt -Gbrown -Sf0.75+t+r -W1,brown
+gmt plot IzuBonin_Trench.txt -Gbrown -Sf0.75+t+r -W1,brown
+gmt plot Samagi_Trough.txt -Gbrown -Sf0.75+t+r -W1,brown
+gmt plot Nankai_Trough.txt -Gbrown -Sf0.75+t+l -W1,brown
+gmt plot Okhotsk.txt -Gbrown -Sf0.75+t+l -W1,brown
+
+# Focal mechanism solutions derived from summed moment tensors (by region)
+gmt meca Summed_FM_Geographic_Data.txt -Sc1.2c -Ewhite -Gblack -W1
+
+# Box each subregion.
+# JTN Backarc
+gmt plot -W2 << EOF
+144.02 39.08
+144.30 40.24
+144.71 41.34
+146.27 42.10
+145.54 42.07
+144.12 42.01
+142.12 41.89
+141.73 41.18
+142.19 39.09
+144.02 39.08
+EOF
+
+# JTN Forearc
+gmt plot -W2 << EOF
+144.28 40.14
+144.01 39.07
+147.69 39.18
+147.54 42.10
+146.23 42.09
+144.69 41.34
+144.28 40.14
+EOF
+
+# JTC Backarc
+gmt plot -W2 << EOF
+143.25 37.08
+144.04 39.08
+142.17 39.08
+141.32 37.00
+143.25 37.08
+EOF
+
+# JTC Forearc
+gmt plot -W2 << EOF
+147.88 37.00
+147.73 39.18
+144.03 39.06
+143.26 37.07
+147.88 37.00
+EOF
+
+# JTS Backarc
+gmt plot -W2 << EOF
+140.75 34.94
+141.92 34.91
+143.22 37.08
+141.25 37.02
+140.75 34.94
+EOF
+
+# JTS Forearc
+gmt plot -W2 << EOF
+143.22 37.06
+141.92 34.91
+147.83 34.75
+147.83 37.02
+143.22 37.06
+EOF
+
+# IBN Backarc
+gmt plot -W2 << EOF
+140.74 34.96
+138.92 33.65
+138.50 32.34
+141.32 32.54
+141.40 33.87
+141.89 34.89
+140.74 34.96
+EOF
+
+# IBN Forearc
+gmt plot -W2 << EOF
+141.90 34.91
+141.40 33.88
+141.34 32.51
+144.95 32.43
+145.00 34.82
+141.90 34.91
+EOF
+
+# IBC Backarc
+gmt plot -W2 << EOF
+137.92 32.31
+137.96 28.92
+142.20 29.07
+141.40 30.90
+141.34 32.53
+137.92 32.31
+EOF
+
+# IBC Forearc
+gmt plot -W2 << EOF
+141.35 32.51
+141.38 30.95
+142.23 29.06
+144.83 29.04
+144.95 32.42
+141.35 32.51
+EOF
+
+# IBS Backarc
+gmt plot -W2 << EOF
+137.96 28.94
+138.75 25.07
+142.74 25.10
+142.64 27.39
+142.44 28.43
+142.21 29.06
+137.96 28.94
+EOF
+
+# IBS Forearc
+gmt plot -W2 << EOF
+142.23 29.05
+142.64 27.49
+142.70 26.36
+142.76 25.11
+144.69 25.02
+144.80 29.04
+142.23 29.05
+EOF
+
+# Text labelling zones.
+gmt text -F+f11,Helvetica,gold+jTL -Gblack << EOF
+142.4 40.8 JTNB
+142.1 38.8 JTCB
+141.2 36.8 JTSB
+139.4 33.7 IBNB
+139.4 30.8 IBCB
+139.4 28.8 IBSB
+145.4 40.7 JTNF
+144.4 38.8 JTCF
+143.4 36.7 JTSF
+142.4 33.7 IBNF
+142.4 30.8 IBCF
+143.4 28.8 IBSF
+EOF
+
+# Add colour bar to show elevation.
+gmt colorbar -Dx4c/-1+w7c/0.5c+h+jTC -Csealand.cpt -Ba3000f3000g3000 -By+l"Elevation (m)"
+
+# Show where this zone is in a projection of the globe.
+gmt coast -B360 -Rg -JG144/34/2.1i -Bag -Dc -A50000 -Sblue -Glightgreen -W0.5 -X-1.8 -Y13
+gmt plot bird_plates.xy -W1.5,red
+gmt plot -W1.5,cyan << EOF
+136 24
+136 42.5
+149 42.5
+149 24
+136 24
+EOF
+
+gmt end show

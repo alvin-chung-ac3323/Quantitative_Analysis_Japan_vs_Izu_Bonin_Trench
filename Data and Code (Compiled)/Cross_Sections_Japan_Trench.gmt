@@ -1,0 +1,24 @@
+# This script plots the cross-section along the Japan Trench.
+
+# Same sections as defined in Focal_Mechanisms_Eastern_Japan.gmt.
+Long_5="141"
+Lat_3="38"
+Long_6="146"
+
+Long_7="141"
+Lat_4="40"
+Long_8="145"
+
+gmt begin Cross_Sections_Japan_Trench png
+
+# Make projection text for each cross section plot.
+awk '{print $1, $2, $3}' CMT_ALL_Record_Japan_Trench.txt | gmt project -C${Long_5}/${Lat_3} -E${Long_6}/${Lat_3} -W-25/25 -Lw -Q > Projection_1.txt
+awk '{print $1, $2, $3}' CMT_ALL_Record_Japan_Trench.txt | gmt project -C${Long_7}/${Lat_4} -E${Long_8}/${Lat_4} -W-25/25 -Lw -Q > Projection_2.txt
+
+# Plot showing earthquakes occurred as a function of depth along a cross section.
+awk '{print($4, $3)}' Projection_1.txt | gmt plot -R0/300/0/40 -JX9c/-9c -Bxa50f50+l"Distance (km)" -Bya10f50+l"Depth (km)" -BWNse -W0.5 -Sc0.25 -Gcyan@30 -X13c
+awk '{print($4, $3)}' Projection_2.txt | gmt plot -R0/300/0/40 -JX9c/-9c -Bxa50f50+l"Distance (km)" -Bya10f50+l"Depth (km)" -BWNse -W0.5 -Sc0.25 -Gorange@30 -X13c
+
+gmt end show
+
+

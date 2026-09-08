@@ -1,0 +1,49 @@
+gmt begin Japan_Inset_Map png
+
+# The following plots the first map - showing the plate boundaries and study subregions.
+gmt basemap -Bf1a5 -JM5i -R120/148/23/47
+
+# Overlay with the topography in the region.
+gmt grdimage /usr/local/ibastow/gmt_grd/earth_relief_15s.grd -I -Csealand.cpt
+gmt coast -Df -A1 -N1 -W0.5
+
+# Plot plate boundaries in the region.
+gmt plot Nankai_Trough.txt -Gpink -Sf0.75+t+l -W1,pink
+gmt plot Japan_Trench.txt -Gpink -Sf0.75+t+r -W1,pink
+gmt plot IzuBonin_Trench.txt -Gpink -Sf0.75+t+r -W1,pink
+gmt plot Samagi_Trough.txt -Gpink -Sf0.75+t+l -W1,pink
+gmt plot Okhotsk.txt -Gpink -Sf0.75 -W1,pink
+gmt plot Ryokyu_Trench.txt -Gpink -Sf0.75+t+l -W1,pink
+
+# Label plates.
+gmt text -F+f10,Helvetica,gold+jTL -Gblack << EOF
+122 30 Eurasian Plate
+133 26 Philippine Plate
+143 32 Pacific Plate
+EOF
+
+# Label these subdivisions.
+gmt text -F+f10,Helvetica,black+jTL -Gwhite << EOF
+121 25 Ryokyu Trench
+133 31 Nankai Trough
+129 38 Okhotsk Plate Boundary
+141 43 Japan Trench
+138 36 Samagi Trench
+140 26 Izu-Bonin Trench
+EOF
+
+# Add colour bar to show elevation.
+gmt colorbar -Dx4c/-1+w7c/0.5c+h+jTC -Csealand.cpt -Ba3000f3000g3000 -By+l"Elevation (m)"
+
+# Plot a global inset map to indicate the location of interest.
+gmt coast -B360 -Rg -JG134/35/5c -Dc -A50000 -Slightblue -Glightgreen -W0.5 -X0 -Y9
+gmt plot bird_plates.xy -W1,red
+gmt plot -W2 << EOF
+120 23
+148 23
+148 47
+120 47
+120 23
+EOF
+
+gmt end show

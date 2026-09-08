@@ -1,0 +1,10 @@
+gmt begin Japan_Basemap png
+
+# This plots the first map - which highlights the geographical and geological features in the region.
+# Create basemap for plot.
+gmt basemap -Bf1a5 -JM5i -R120/148/22/47
+
+# Plot the coastline of Cyprus in high resolution.
+gmt coast -Df -A1 -N1 -W0.5
+
+gmt end show

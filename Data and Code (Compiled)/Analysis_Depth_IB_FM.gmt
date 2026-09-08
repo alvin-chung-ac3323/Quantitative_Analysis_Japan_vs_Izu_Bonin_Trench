@@ -1,0 +1,96 @@
+gmt begin Analysis_IB_FM png
+
+Long_1="139"
+Lat_1="33"
+Long_2="142"
+
+Long_3="142"
+Lat_2="33"
+Long_4="145"
+
+Long_5="138"
+Lat_3="30"
+Long_6="142"
+
+Long_7="142"
+Lat_4="30"
+Long_8="145"
+
+Long_9="138"
+Lat_5="26"
+Long_10="142"
+
+Long_11="142"
+Lat_6="26"
+Long_12="145"
+
+gmt coupe Summed_FM_IBNB.txt -JX5c/-5c -BWseN -Bxa50f100+l"Distance (km)" -Bya10f100+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_1}/90/100/0/70+f -Sc1c+m -Gred -W1
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.3 << END
+175 65 -3.1207 2.3597 71.9181
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.1 << END
+130 50 -4.5047 8.7225 -33.3153
+98 32 -10.1890 8.2821 -67.1575
+END
+
+gmt coupe Summed_FM_IBNF.txt -JX5c/-5c -BWseN -Bxa50f100+l"Distance (km)" -Bya10f100+l"Depth (km)" -Aa${Long_3}/${Lat_2}/${Long_4}/${Lat_2}/90/150/0/70+f -Sc1c+m -Gorange -W1 -X7
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.08 << END
+145 52 -8.26069 8.0322 -90.3728
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.4 << END
+230 62 -1.9778 1.7239 120.4057
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx1.6 << END
+50 35 -0.3794 0.4119 -83.7175
+END
+
+gmt coupe Summed_FM_IBCB.txt -JX5c/-5c -BWseN -Bxa50f100+l"Distance (km)" -Bya100f100+l"Depth (km)" -Aa${Long_5}/${Lat_3}/${Long_6}/${Lat_3}/90/150/0/550+f -Sc1c+m -Ggold -W1 -X-7 -Y-7
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx1.6 << END
+330 500 -0.7120 0.9372 135.1388
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.4 << END
+180 385 -2.7634 1.9930 -48.4729
+END
+
+gmt coupe Summed_FM_IBCF.txt -JX5c/-5c -BWseN -Bxa50f100+l"Distance (km)" -Bya10f100+l"Depth (km)" -Aa${Long_7}/${Lat_4}/${Long_8}/${Lat_4}/90/150/0/70+f -Sc1c+m -Glightgreen -W1 -X7
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.4 << END
+235 62 -2.2221 2.1508 -81.2995
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.2 << END
+145 52 -6.4683 5.6521 -89.4031
+END
+
+gmt coupe Summed_FM_IBSB.txt -JX5c/-5c -BWseN -Bxa50f100+l"Distance (km)" -Bya100f100+l"Depth (km)" -Aa${Long_9}/${Lat_5}/${Long_10}/${Lat_5}/90/150/0/550+f -Sc1c+m -Glightblue -W1 -X-7 -Y-7
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx8 << END
+350 500 -0.0611 0.1465 -10.9930
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx8 << END
+200 385 -0.0939 0.1878 -37.7129
+END
+
+gmt coupe Summed_FM_IBSF.txt -JX5c/-5c -BWseN -Bxa50f100+l"Distance (km)" -Bya10f100+l"Depth (km)" -Aa${Long_11}/${Lat_6}/${Long_12}/${Lat_6}/90/150/0/70+f -Sc1c+m -Gpurple -W1 -X7
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.03 << END
+150 52 -40.6680 35.1372 -59.3832
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.8 << END
+250 65 -1.0127 0.8061 -69.8470
+END
+
+gmt velo -JX5c/5c -BWseN -W10p,black -Sx0.2 << END
+50 35 -5.8071 5.7362 -44.2438
+END
+
+gmt end show

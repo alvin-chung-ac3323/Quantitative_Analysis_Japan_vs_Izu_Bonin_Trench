@@ -1,0 +1,38 @@
+# This file plots the plate velocity in the region.
+
+# First subplot in the region.
+# Plate velocity vectors with respect to the Australian Plate.
+gmt begin Plate_Velocity_IB png
+gmt basemap -Bf1a2 -JM4i -R139/148/26/32
+gmt coast -R139/148/26/32 -Df -A1 -N1 -W0.5 -Glightgreen -Slightblue
+
+# Plot plate boundaries.
+gmt plot IzuBonin_Trench.txt -Gbrown -Sf0.75+t+r -W1,brown
+
+# Plot velocity vectors in the region.
+gmt velo PM_IB_Australian.txt -Se0.01/1 -A+e1p+a20 -W0.5,black -Gred -V
+
+
+# Another submap of the region.
+# This time with plate velocity vectors with respect to the Philippine Sea.
+gmt basemap -Bf1a2 -JM4i -R139/148/26/32 -X12
+gmt coast -R139/148/26/32 -Df -A1 -N1 -W0.5 -Glightgreen -Slightblue
+
+# Plot plate boundaries.
+gmt plot IzuBonin_Trench.txt -Gbrown -Sf0.75+t+r -W1,brown
+
+# Plot velocity vectors in the region.
+gmt velo PM_IB_Philippine.txt -Se0.01/1 -A+e1p+a20 -W0.5,black -Gred -V
+
+# Show where this zone is in projections of the region.
+gmt coast -R130/150/25/45 -JD139/148/25/32/1i -Bag -Dc -A5000 -Sblue -Glightgreen -W0.5 -X-0.9 -Y-0.9
+gmt plot bird_plates.xy -W1.5,red
+gmt plot -W1.5,cyan << EOF
+139 26
+139 32
+148 32
+148 26
+139 26
+EOF
+
+gmt end show

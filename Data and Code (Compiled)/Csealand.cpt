@@ -1,0 +1,23 @@
+0	white	50	gray95	L
+50	gray95	100	229.5	L
+100	229.5	150	gray85	L
+150	gray85	200	gray80	L
+200	gray80	250	gray75	L
+250	gray75	300	178.5	L
+300	178.5	350	gray65	L
+350	gray65	400	gray60	L
+400	gray60	450	gray55	L
+450	gray55	500	127.5	L
+500	127.5	550	gray45	L
+550	gray45	600	gray40	L
+600	gray40	650	gray35	L
+650	gray35	700	76.5	L
+700	76.5	750	gray25	L
+750	gray25	800	gray20	L
+800	gray20	850	gray15	L
+850	gray15	900	25.5	L
+900	25.5	950	gray5	L
+950	gray5	1000	black	B
+B	white
+F	black
+N	128

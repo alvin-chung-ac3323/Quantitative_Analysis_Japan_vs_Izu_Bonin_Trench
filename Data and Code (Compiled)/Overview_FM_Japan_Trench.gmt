@@ -1,0 +1,106 @@
+# This script plots focal mechanism solutions along the Japan Trench.
+
+# Inset for the cross section for the diagram.
+# Defining end points of the cross sections:
+Long_1="141"
+Lat_1="41"
+Long_2="145"
+Lat_2="41"
+
+Long_3="141"
+Lat_3="38"
+Long_4="145"
+Lat_4="38"
+
+# This plots the map - which highlights the focal mechanisms.
+# Create basemap for plot.
+gmt begin Overview_Japan_Trench png
+gmt basemap -Bf1a2 -JM4i -R141/148/34/42
+
+# Plot the coastline of Japan in high resolution.
+gmt coast -Df -A1 -N1 -W0.5 -Glightgreen -Slightblue
+
+# Plot plate boundaries in the region.
+gmt plot Japan_Trench.txt -Gbrown -Sf0.75+t+r -W1,brown
+gmt plot IzuBonin_Trench.txt -Gbrown -Sf0.75+t+r -W1,brown
+gmt plot Samagi_Trough.txt -Gbrown -Sf0.75+t+r -W1,brown
+
+# Plot focal mechanism solutions.
+# Forearc
+gmt meca Shallow_1_JTNF.csv -Sm0.4c/-1 -Ggreen -W1 -T0
+gmt meca Shallow_1_JTCF.csv -Sm0.4c/-1 -Ggreen -W1 -T0
+gmt meca Shallow_1_JTSF.csv -Sm0.4c/-1 -Ggreen -W1 -T0
+gmt meca Shallow_2_JTNF.csv -Sm0.4c/-1 -Ggold -W1 -T0
+gmt meca Shallow_2_JTCF.csv -Sm0.4c/-1 -Ggold -W1 -T0
+gmt meca Shallow_2_JTSF.csv -Sm0.4c/-1 -Ggold -W1 -T0
+gmt meca Shallow_3_JTNF.csv -Sm0.4c/-1 -Gred -W1 -T0
+gmt meca Shallow_3_JTCF.csv -Sm0.4c/-1 -Gred -W1 -T0
+gmt meca Shallow_3_JTSF.csv -Sm0.4c/-1 -Gred -W1 -T0
+
+# Backarc
+gmt meca Shallow_1_JTNB.csv -Sm0.4c/-1 -Ggreen -W1 -T0
+gmt meca Shallow_1_JTCB.csv -Sm0.4c/-1 -Ggreen -W1 -T0
+gmt meca Shallow_1_JTSB.csv -Sm0.4c/-1 -Ggreen -W1 -T0
+gmt meca Shallow_2_JTNB.csv -Sm0.4c/-1 -Ggold -W1 -T0
+gmt meca Shallow_2_JTCB.csv -Sm0.4c/-1 -Ggold -W1 -T0
+gmt meca Shallow_2_JTSB.csv -Sm0.4c/-1 -Ggold -W1 -T0
+gmt meca Shallow_3_JTNB.csv -Sm0.4c/-1 -Gred -W1 -T0
+gmt meca Shallow_3_JTCB.csv -Sm0.4c/-1 -Gred -W1 -T0
+gmt meca Shallow_3_JTSB.csv -Sm0.4c/-1 -Gred -W1 -T0
+gmt meca Int_JTNB.csv -Sm0.4c/-1 -Gblue -W1 -T0
+gmt meca Int_JTCB.csv -Sm0.4c/-1 -Gblue -W1 -T0
+gmt meca Int_JTSB.csv -Sm0.4c/-1 -Gblue -W1 -T0
+
+gmt plot -W2p,orange << EOF
+$Long_1 $Lat_1
+$Long_2 $Lat_2
+EOF
+
+gmt plot -W2p,violet << EOF
+$Long_3 $Lat_3
+$Long_4 $Lat_4
+EOF
+
+# Show where this zone is in a projection of the region.
+gmt coast -R130/150/30/45 -JD141/148/34/42/2.5i -Bag -D50f -A5 -Sblue -Glightgreen -W0.5 -X5.5 -Y-1.8
+gmt plot bird_plates.xy -W1.5,red
+gmt plot -W1.5,cyan << EOF
+140 34
+140 42
+147 42
+147 34
+140 34
+EOF
+
+# Plot cross section.
+# Transect cutting through JTN.
+gmt coupe Shallow_1_JTCF.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Ggreen -W1 -X7.8c 
+
+gmt coupe Shallow_1_JTCB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Ggreen -W1
+
+gmt coupe Shallow_2_JTCF.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Ggold -W1
+
+gmt coupe Shallow_2_JTCB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Ggold -W1
+
+gmt coupe Shallow_3_JTCF.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Gred -W1
+
+gmt coupe Shallow_3_JTCB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Gred -W1
+
+gmt coupe Int_JTCB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_3}/${Lat_3}/${Long_4}/${Lat_4}/90/50/0/120+f -Sm0.4c/-1 -Gblue -W1
+
+# Transect cutting through JTN.
+gmt coupe Shallow_1_JTNF.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Ggreen -W1 -Y9.5c 
+
+gmt coupe Shallow_1_JTNB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Ggreen -W1
+
+gmt coupe Shallow_2_JTNF.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Ggold -W1
+
+gmt coupe Shallow_2_JTNB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Ggold -W1
+
+gmt coupe Shallow_3_JTNF.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Gred -W1
+
+gmt coupe Shallow_3_JTNB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Gred -W1
+
+gmt coupe Int_JTNB.csv -JX8c/-8c -BWseN -Bxa50f400+l"Distance (km)" -Bya20f120+l"Depth (km)" -Aa${Long_1}/${Lat_1}/${Long_2}/${Lat_2}/90/50/0/120+f -Sm0.4c/-1 -Gblue -W1
+
+gmt end show
